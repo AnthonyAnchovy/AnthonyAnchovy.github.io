@@ -1,0 +1,36 @@
+# Keep this site in step with its source. The site is built in the public repo AnthonyAnchovy/TDC_Election_Bot
+# (decision-desk/portfolio/site); its daily job rebuilds the forecast at 11:17 UTC. This job copies that folder
+# here an hour later, and whenever it is run by hand. It reads a public repo, so it needs no token beyond this
+# repo's own.
+name: Sync site from TDC_Election_Bot
+on:
+  schedule:
+    - cron: "23 12 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: AnthonyAnchovy/TDC_Election_Bot
+          path: _source
+          sparse-checkout: decision-desk/portfolio/site
+      - name: Copy the built site
+        run: |
+          rsync -a --delete \
+            --exclude '.git' --exclude '.github' --exclude '_source' \
+            --exclude 'README.md' --exclude '.nojekyll' --exclude 'CNAME' \
+            _source/decision-desk/portfolio/site/ ./
+          rm -rf _source
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "No changes." && exit 0
+          git commit -m "Sync site from TDC_Election_Bot"
+          git push
