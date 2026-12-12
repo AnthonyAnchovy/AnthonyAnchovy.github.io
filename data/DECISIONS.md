@@ -465,3 +465,36 @@ Code: `portfolio/datawrapper.py`; workflow `.github/workflows/portfolio-datawrap
   against the live API; the first real run will show any field Datawrapper rejects, with the HTTP error in the log.
 - **Rejected.** Hand-made Datawrapper charts updated by pasting (stale by the next morning); Datawrapper's "live
   data" feature pointed at a raw GitHub CSV (needs a paid plan, and the CSV still has to be built somewhere).
+
+## 16. Round 4: visuals and plain language (2026-12-12)
+
+- **Original illustrations, drawn in code** (`portfolio/tools/make_art.py`): a Chicago skyline with an L train and
+  the municipal flag's six-pointed stars, a data center campus with its substation, transmission lines and solar,
+  wind and gas supply, and a soccer pitch. They head the Chicago, simulator, data center and World Cup pages and the
+  home page stories. SVG, so they are small and sharp at any size. *Rejected:* stock or AI-generated photos (licensing,
+  and an editor would spot them); photos of the candidates (not ours to publish).
+- **Placeholder portraits.** Each candidate has an initials portrait in their chart colour (`site/img/candidates/`),
+  shown in the forecast topline the way forecast sites show candidate photos; `site/img/README.md` lists the files to
+  swap for photos Anthony has the rights to, and his own headshot placeholder.
+- **Jargon gets a definition where it appears.** Terms like runoff, "X in 100", simulation, Brier score, tipping
+  point, capacity factor and PUE are dotted-underlined; hovering, tapping or tabbing to one shows a one- or
+  two-sentence plain definition, and screen readers read it inline. One glossary in `common.js`, so a definition is
+  written once.
+
+## 17. "How it works, in pictures" (2026-12-12, round 4)
+
+Page: `site/learn.html`, script `site/assets/learn.js`.
+
+- **For readers who have never read a forecast.** It starts from the most common misreading (that 68% is a vote
+  share or a promise) and answers it three ways: 100 squares coloured by how many of 100 elections each candidate
+  wins (the real odds, rounded to whole elections by largest remainder so they add to 100), a weather-forecast
+  analogy, and a five-step illustrated outline of the model, each step linked to the decision log.
+- **"Watch 10,000 elections" runs the real model.** The animation calls the same browser engine as the simulator
+  with the official inputs, one election per seed, so election 17 on this page is simulation 17 in the simulator.
+  Each falling dot lands in the pile of the eventual winner; at higher speeds only a sample of elections get a
+  visible dot and the rest go straight to the piles, so the counts stay exact. In one full run Giannoulias won
+  6,861 of 10,000 (68.6%) against the forecast's 68.0%; the page explains that gap as sampling noise rather than
+  hiding it. With reduced motion on, the piles fill in chunks with no falling dots.
+- **Why the ranges are wide** draws the model's own calibrated error for the September poll (153 days out, 34%
+  undecided) around a 35% candidate: an 80% band of roughly 12% to 69%.
+- The home page links to it in a "New to election forecasts?" strip, and the Chicago topline links to it.
