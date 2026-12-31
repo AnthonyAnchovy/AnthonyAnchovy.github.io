@@ -14,14 +14,12 @@
   <h1 class="sr-only">Anthony Oliveira: forecasts and interactive graphics</h1>
 
   <div class="front">
-    <a class="story lead" href="simulator.html">
+    <a class="story lead" href="https://thedoubtfulcolumn.com/chicago/">
       <img class="art" src="img/chicago-skyline.svg" alt="" width="1200" height="300" style="height:160px">
-      <div class="kicker">Interactive · Chicago mayoral election, Feb. 23</div>
-      <h2>Run Chicago's mayoral election yourself</h2>
-      <p>Pull one of the forecast's 10,000 simulated elections, ward map and April runoff included, or tell the model about a new poll and rerun it in your browser.</p>
-      <div class="odds" id="c-odds" aria-label="Chance of winning, top five candidates"></div>
-      <p class="meta" id="c-meta"></p>
-      <p class="go">Run an election →</p>
+      <div class="kicker">Forecast · Chicago mayoral election, Feb. 23 · updated daily</div>
+      <h2>Who will be Chicago's next mayor?</h2>
+      <p>My forecast of the race, on its own site: every candidate's odds, the April runoff, a ride through the city region by region, and an election night you can run yourself.</p>
+      <p class="go">See the forecast at The Doubtful Column →</p>
     </a>
     <div class="side">
       <a class="story" href="datacenter.html">
@@ -35,15 +33,9 @@
     </div>
   </div>
 
-  <p class="newbie"><b>New to election forecasts?</b> <span>What "<span data-lead-n>68</span> in 100" means, with 10,000 elections you can watch fall into place.</span> <a href="learn.html">How it works, in pictures →</a></p>
+  <p class="newbie"><b>New to election forecasts?</b> <span>What a candidate's odds really mean, with 10,000 elections you can watch fall into place.</span> <a href="learn.html">How it works, in pictures →</a></p>
 
   <div class="cards">
-    <a class="card" href="chicago.html">
-      <div class="kicker">Forecast · updated daily</div>
-      <h3 id="c-head">Who will be Chicago's next mayor?</h3>
-      <p class="big" id="c-num">&nbsp;</p>
-      <p id="c-sub">Polls, fundamentals and 10,000 simulations of a <span data-n-cand>14</span>-candidate race, down to the ward.</p>
-    </a>
     <a class="card" href="midterm.html">
       <div class="kicker">Scorecard · 2026 midterms</div>
       <h3>How my election-night desk did, misses first</h3>
@@ -66,7 +58,7 @@
       <p>Every piece here shows its work: the data, the model and every judgment call, including the ones that turned out wrong. The <a href="methods.html">methods page</a> has the full decision log and a plain account of <a href="methods.html#ai">how I used AI to build this</a>.</p>
     </div>
     <div class="facts">
-      <p><b>Built with</b> Python for data and models, HTML, CSS and D3 for the pages, no build step. <code>python -m portfolio.build</code> regenerates every number from saved sources, and a scheduled job reruns the Chicago forecast each morning.</p>
+      <p><b>Built with</b> Python for data and models, HTML, CSS and D3 for the pages, no build step. <code>python -m portfolio.build</code> regenerates every number from saved sources.</p>
       <p><b>Also</b> <a href="projects.html">Decision Desk</a>, the Discord bot my friends and I used to call the 2026 midterms, and County Watch, its live county-by-county model.</p>
     </div>
   </section>
@@ -75,26 +67,8 @@
 (async function () {
   "use strict";
   const set = (id, t) => { document.getElementById(id).textContent = t; };
-  const SLOT = { GIANNOULIAS: "--s1", MENDOZA: "--s2", JOHNSON: "--s3", WILSON: "--s4", PAPPAS: "--s5", QUIGLEY: "--s6", KELLY: "--s7" };
   try {
-    const [c, m, w, d] = await Promise.all([P.data("chicago_forecast.json"), P.data("midterm_scorecard.json"), P.data("worldcup.json"), P.data("datacenter.json")]);
-    const lead = c.candidates[0];
-    document.querySelectorAll("[data-lead-n]").forEach(e => { e.textContent = Math.round(lead.p_win); });
-    document.querySelectorAll("[data-n-cand]").forEach(e => { e.textContent = c.candidates.length; });
-    const box = document.getElementById("c-odds");
-    c.candidates.slice(0, 5).forEach(k => {
-      const row = document.createElement("div"); row.className = "row";
-      const name = document.createElement("span"); name.textContent = k.short;
-      const bar = document.createElement("span"); bar.className = "bar";
-      const fill = document.createElement("i"); fill.style.width = Math.max(1, k.p_win) + "%"; fill.style.background = P.css(SLOT[k.key] || "--other");
-      bar.appendChild(fill);
-      const n = document.createElement("span"); n.className = "n"; n.textContent = P.chance(k.p_win);
-      row.append(name, bar, n); box.appendChild(row);
-    });
-    set("c-meta", `Chance of winning in the forecast, including the runoff. As of ${new Date(c.as_of + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}.`);
-    set("c-head", `${lead.short} is the favorite, and a runoff is likely`);
-    set("c-num", `${lead.short} ${P.chance(lead.p_win)}`);
-    set("c-sub", `to win. The chance nobody passes 50% in February and the race goes to an April runoff: ${P.chance(c.p_runoff)}.`);
+    const [m, w, d] = await Promise.all([P.data("midterm_scorecard.json"), P.data("worldcup.json"), P.data("datacenter.json")]);
     const ent = d.regions.find(r => r.id === "util:Entergy Louisiana");
     const share = 100 * 2000 * 0.8 * 8760 / (ent.twh * 1e6);
     set("d-num", `2 GW = ${Math.round(share)}% of Entergy Louisiana`);

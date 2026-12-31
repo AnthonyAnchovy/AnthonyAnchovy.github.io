@@ -9,5 +9,8 @@ are in `source/portfolio/`. To rebuild:
     pip install -r requirements.txt
     python -m portfolio.build --today 2026-12-22
 
-A workflow does the same every morning. The 2026 midterm scorecard is finished, so its results are kept as data and
+The Chicago forecast moved to [The Doubtful Column](https://thedoubtfulcolumn.com/chicago/). Its last numbers here stay as data for the explainer in
+`learn.html`, so nothing needs rebuilding every day. A workflow runs the tests when the models change.
+
+The 2026 midterm scorecard is finished, so its results are kept as data and
 not rebuilt.
