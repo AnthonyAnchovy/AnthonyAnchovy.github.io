@@ -27,7 +27,7 @@
   // Links shown in the footer. LinkedIn is left empty until Anthony adds his profile URL here.
   const LINKS = {
     github: "https://github.com/AnthonyAnchovy",
-    code: "https://github.com/AnthonyAnchovy/TDC_Election_Bot/tree/main/decision-desk/portfolio",
+    code: "https://github.com/AnthonyAnchovy/AnthonyAnchovy.github.io/tree/main/source/portfolio",
     linkedin: "",
   };
 

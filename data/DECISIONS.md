@@ -315,8 +315,7 @@ defending, now listed in section 2.
 Page: `site/simulator.html` (embed: `site/embed/chicago-sim.html`). Engine: `site/assets/sim.js`. Inputs:
 `portfolio/chicago_sim.py` -> `site/data/chicago_sim.json`, rebuilt with the forecast.
 
-- **Why this tool.** The listing's own examples are reader tools on top of a model (pull a random simulation; turn a
-  spreadsheet into a tool). The forecast already *is* 10,000 simulations; letting a reader see one, ward by ward, is
+- **Why this tool.** Readers get more from a tool on top of a model than from the model's table. The forecast already *is* 10,000 simulations; letting a reader see one, ward by ward, is
   the most direct way to show what a 68% means, and a "what if a new poll came out" panel answers the question
   readers actually ask between polls.
 - **One model, two languages, one set of inputs.** The browser reruns steps 3-8 of the Python model. Nothing is
@@ -349,8 +348,7 @@ Page: `site/simulator.html` (embed: `site/embed/chicago-sim.html`). Engine: `sit
 Page: `site/datacenter.html` (embed: `site/embed/datacenter.html`). Inputs: `portfolio/datacenter.py` ->
 `site/data/datacenter.json`, from EIA extracts fetched once by `portfolio/tools/fetch_datacenter.py`.
 
-- **Why this tool.** It is the listing's "turn a spreadsheet into a tool" example in the domain I work in, and it
-  touches Silver Bulletin's AI beat. The questions it answers (how big is a gigawatt campus next to a utility? how
+- **Why this tool.** It turns a spreadsheet question from the domain I work in into a tool. The questions it answers (how big is a gigawatt campus next to a utility? how
   much solar would match it?) are ones readers ask and that are easy to get wrong.
 - **Energy versus capacity is the point.** Most coverage converts gigawatts to "homes powered" and stops. The tool
   shows the energy comparisons, then explains why they understate the problem: a utility has to meet the peak every
@@ -448,8 +446,7 @@ Test: `tests/test_portfolio_pages_repo.py`.
 Code: `portfolio/datawrapper.py`; workflow `.github/workflows/portfolio-datawrapper.yml`; setup in
 `portfolio/DATAWRAPPER.md`; tests `tests/test_portfolio_datawrapper.py`.
 
-- **Why.** Silver Bulletin builds its charts in Datawrapper inside Substack, and the listing asks for pipelines that
-  update interactives when a model runs. So the forecast also lives as three Datawrapper charts (chance of winning as
+- **Why.** Charts that update themselves when the model runs should be embeddable anywhere. So the forecast also lives as three Datawrapper charts (chance of winning as
   split bars, the forecast over time as lines, first-round share ranges as a range plot) that the daily build
   updates and republishes. They embed anywhere Datawrapper does, which my own D3 pages can't promise inside Substack.
 - **How.** Datawrapper API v3: create the chart on the first run (`POST /charts`), then every run uploads the CSV
@@ -501,7 +498,7 @@ Page: `site/learn.html`, script `site/assets/learn.js`.
 
 ## 18. About page (2026-12-12, round 4)
 
-- Built from the resume details on record, in the **generic version Anthony chose**: employers, titles, dates and
+- The generic version: employers, titles, dates and
   plain descriptions of the work. No client, utility or counterparty names, no deal counts or dollar figures and no
   internal tools, since those may be confidential to his employers. No phone number, address or email.
 - A career timeline (bars by date, hover or tab for each), role summaries, projects, education, tools and languages.
